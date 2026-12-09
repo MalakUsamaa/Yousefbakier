@@ -162,6 +162,11 @@
   DCLogic.prototype.forceUpdate = function () { this.__schedule(); };
 
   window.mountDC = function (Component, tplEl, root) {
+    if (tplEl.tagName === 'SCRIPT') {
+      var t = document.createElement('template');
+      t.innerHTML = tplEl.textContent;
+      tplEl = t;
+    }
     var inst = new Component({});
     var queued = false;
     function render() {
